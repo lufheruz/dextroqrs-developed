@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<title>DextroQRS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: monitor-hero, intro frame, tabbed guide; glass grid; trainer */
+:root{color-scheme:dark;--bg:#0d0609;--surface:#160b10;--wine:#c9184a;--neon:#ff2d55;--fg:#f8e9ee;--muted:#bb9aa6;--line:rgba(255,45,85,.22);--ok:#4ade9a;--glow:0 0 24px rgba(255,45,85,.35);--f:'Outfit',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:radial-gradient(900px 500px at 85% -5%,rgba(201,24,74,.22),transparent 70%),var(--bg);color:var(--fg);font:16px/1.55 var(--f);overflow-x:hidden}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(13,6,9,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;padding-block:10px}
+.logo{display:flex;flex-direction:column;text-decoration:none;color:var(--fg);font-weight:800;letter-spacing:.02em;line-height:1.1;margin-right:auto}
+.logo svg{width:112px;height:30px;filter:drop-shadow(0 0 5px var(--neon))}
+.links{display:flex;gap:18px;flex-wrap:wrap}
+.links a{color:var(--muted);text-decoration:none;font-weight:500}.links a:hover,.links a[aria-current]{color:var(--fg);text-shadow:0 0 10px var(--neon)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:rgba(255,45,85,.07);color:var(--fg);border-radius:99px;padding:10px 20px;font:600 15px var(--f);text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--glow)}.btn.p{background:linear-gradient(135deg,var(--wine),#e0204f);border-color:var(--neon);color:#fff}
+.btn:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
+:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.012)),var(--surface);border:1px solid var(--line);border-radius:16px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center;padding-block:56px 36px}.hero>*{min-width:0}
+.pill{display:inline-block;font:600 11px var(--m);letter-spacing:.12em;border:1px solid var(--wine);border-radius:99px;padding:6px 12px;color:#ffb3c1}
+h1{font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.07;margin:18px 0 14px;text-wrap:balance;font-weight:800}
+h1 em{font-style:normal;color:var(--neon);text-shadow:var(--glow)}
+h2{font-size:clamp(1.5rem,3vw,2.1rem);margin:0 0 6px;text-wrap:balance}h3{margin:0 0 6px;font-size:1.05rem}
+p{margin:0 0 14px;max-width:66ch}.mut{color:var(--muted)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.monitor{padding:14px;box-shadow:var(--glow)}
+.monitor canvas{display:block;width:100%;height:230px;border-radius:10px;background:#090306}
+.mh{display:flex;justify-content:space-between;font:400 12px var(--m);color:var(--muted);padding:2px 2px 10px}
+.mh b{color:var(--neon);font-size:20px}
+.stats,.feats{display:grid;gap:14px;grid-template-columns:repeat(3,1fr)}
+.stats div{padding:16px;text-align:center}.stats b{display:block;font:600 1.5rem var(--m);color:var(--neon)}
+.feats{grid-template-columns:repeat(4,1fr);margin-top:14px}.feats div{padding:18px;transition:transform .2s,box-shadow .2s}
+.feats div:hover,.card:hover{transform:translateY(-5px);box-shadow:var(--glow)}
+.feats svg{width:30px;height:30px;stroke:var(--neon);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+section{padding-block:36px;scroll-margin-top:90px}
+.frame{border:1px solid var(--wine);box-shadow:var(--glow);border-radius:18px;overflow:hidden;background:#090306;margin:16px auto 0;max-width:900px}
+.frame img{display:block;width:100%;cursor:zoom-in}
+.empty{padding:34px 20px;text-align:center}.empty p{margin-inline:auto}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tabs button,.chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:99px;padding:7px 14px;font:500 14px var(--f);cursor:pointer}
+.tabs button[aria-selected=true],.chip[aria-pressed=true]{background:var(--wine);color:#fff;border-color:var(--neon)}
+.panel{padding:20px;animation:in .35s ease}@keyframes in{from{transform:translateY(10px);opacity:.4}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.cols>*{min-width:0}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px}.box b.v{display:block;font:600 1.25rem var(--m);color:var(--neon)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font:400 13px var(--m);font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}th{color:#ffb3c1}
+#pq{width:100%;height:auto;background:#090306;border-radius:12px}
+#pq .w{fill:none;stroke:#a8788a;stroke-width:3;stroke-linecap:round;transition:stroke .2s}#pq g{cursor:pointer}
+#pq g.on .w{stroke:var(--neon);stroke-width:5;filter:drop-shadow(0 0 6px var(--neon))}#pq text{fill:var(--fg);font:600 15px var(--m)}#pq .hit{stroke:transparent;stroke-width:22;fill:none}
+.ruler{height:80px;border-radius:10px;border:1px solid var(--line);position:relative;overflow:hidden;background:#090306;--c:12px}
+.ruler{background-image:linear-gradient(90deg,rgba(255,45,85,.55) 1px,transparent 1px),linear-gradient(rgba(255,45,85,.55) 1px,transparent 1px),linear-gradient(90deg,rgba(255,45,85,.17) 1px,transparent 1px),linear-gradient(rgba(255,45,85,.17) 1px,transparent 1px);background-size:calc(var(--c)*5) 100%,100% calc(var(--c)*5),var(--c) 100%,100% var(--c)}
+.ruler i{position:absolute;left:0;top:28px;height:22px;background:rgba(255,45,85,.55);box-shadow:var(--glow);border-right:2px solid #fff;transition:width .15s}
+input[type=range]{width:100%;accent-color:var(--neon)}
+input[type=text]{width:100%;background:#090306;border:1px solid var(--wine);border-radius:12px;color:var(--fg);font:500 16px var(--m);padding:13px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:18px}
+.card{padding:10px;text-align:left;color:var(--fg);font:500 15px/1.35 var(--f);cursor:pointer;display:flex;flex-direction:column;gap:9px;transition:transform .2s,box-shadow .2s}
+.th{aspect-ratio:16/9;border:1px solid var(--wine);border-radius:10px;overflow:hidden;display:grid;place-items:center;background:#090306;font:400 11px var(--m);color:var(--muted)}
+.th img{width:100%;height:100%;object-fit:cover}
+.tag{align-self:flex-start;font:600 10px var(--m);text-transform:uppercase;letter-spacing:.1em;color:#ffb3c1;border:1px solid var(--line);border-radius:6px;padding:3px 7px}
+dialog{border:1px solid var(--wine);border-radius:16px;background:var(--surface);color:var(--fg);padding:0;width:min(1200px,96vw);height:min(820px,92vh);max-width:none;max-height:none;box-shadow:var(--glow)}
+dialog::backdrop{background:rgba(5,1,3,.88)}
+.mod{display:flex;flex-direction:column;height:100%}.mod header{position:static;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:none}
+.mbody{flex:1;min-height:0;display:grid;grid-template-columns:1fr 290px}.mbody.solo{grid-template-columns:1fr}.mbody>*{min-width:0;min-height:0}
+aside{padding:16px;overflow:auto;border-left:1px solid var(--line);font-size:14px}aside ul{padding-left:18px}
+.viewer{display:flex;flex-direction:column;height:100%;min-height:0}
+.stage{flex:1;min-height:0;position:relative;overflow:hidden;background:#050203;touch-action:none;cursor:grab}.stage:active{cursor:grabbing}
+.stage img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;user-select:none;-webkit-user-drag:none}
+.tools{display:flex;gap:6px;justify-content:center;align-items:center;padding:8px;background:rgba(22,11,16,.7);transition:opacity .5s}.tools.idle{opacity:.3}.tools:hover,.tools:focus-within{opacity:1}
+.tools button{min-width:42px;padding:7px 12px}.tools span{font:400 12px var(--m);min-width:50px;text-align:center}
+.train{display:grid;gap:14px;margin-top:16px}.train .vbox{height:min(56vh,520px);border:1px solid var(--wine);border-radius:14px;overflow:hidden}
+.bar{height:8px;background:#2a1119;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--neon);box-shadow:var(--glow)}
+.fb{padding:12px 16px;border-radius:12px;border:1px solid var(--neon)}.fb.ok{border-color:var(--ok)}.fb.ok b{color:var(--ok)}.fb:not(.ok) b{color:var(--neon)}
+.fail{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:12px;margin-bottom:10px}.fail>*{min-width:0}
+footer{border-top:1px solid var(--line);padding-block:22px;color:var(--muted);font-size:13px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-block:30px}.feats{grid-template-columns:1fr 1fr}.mbody{grid-template-columns:1fr;grid-template-rows:1fr minmax(0,34%)}.mbody.solo{grid-template-rows:1fr}aside{border-left:0;border-top:1px solid var(--line)}.links{order:3;width:100%;gap:16px;font-size:14px}}
+@media(max-width:480px){.stats{gap:8px}.stats div{padding:12px 4px;font-size:13px}.fail{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<header><nav class="wrap">
+<a class="logo" href="#inicio" aria-label="DextroQRS, inicio"><svg viewBox="0 0 112 30" aria-hidden="true"><path d="M2 20H20Q27 9 34 20H44L48 24L55 3L62 28L66 20H76Q87 6 97 20H110" fill="none" stroke="#ff2d55" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>DextroQRS</a>
+<div class="links"><a href="#inicio">Inicio</a><a href="#repositorio">Repositorio</a><a href="#entrenar">Entrenar</a><a href="#guia">Guía</a></div>
+<a class="btn p" href="#entrenar">Entrenar ahora</a></nav></header>
+<main class="wrap">
+<div id="v-inicio">
+<div class="hero"><div><span class="pill">REPOSITORIO DE ECG · MORFOFISIOLOGÍA II</span>
+<h1>Entrena la lectura del ECG y <em>reconoce 25 trazados</em></h1>
+<p class="mut">Repasa la calibración y las ondas, inspecciona cada trazado cuadradito a cuadradito y ponte a prueba escribiendo el diagnóstico.</p>
+<div class="row"><a class="btn p" href="#entrenar">Comenzar entrenamiento</a><a class="btn" href="#repositorio">Ver repositorio</a></div></div>
+<div class="glass monitor"><div class="mh"><span>DII · ritmo sinusal · 25 mm/s</span><span><b>72</b> bpm</span></div><canvas id="ecg" role="img" aria-label="Trazo animado de ritmo sinusal a 72 latidos por minuto"></canvas><div class="mh" style="padding:10px 2px 0">trazo generado en vivo — no es un video</div></div></div>
+<div class="stats"><div class="glass"><b>25</b>trazados</div><div class="glass"><b>2</b>modos</div><div class="glass"><b>Gratis</b>uso académico</div></div>
+<div class="feats" id="feats"></div>
+<section><h2>Introducción al EKG</h2><div class="frame" id="intro"></div></section>
+<section id="guia"><h2>Guía rápida</h2><p class="mut">Calibración, ondas, segmentos, intervalos y los cortes que deciden el diagnóstico.</p><div class="tabs" role="tablist" id="tabs"></div><div class="glass panel" id="panel" role="tabpanel"></div></section>
+</div>
+<div id="v-repositorio" hidden><section><h2>Repositorio de 25 trazados</h2><p class="mut">Toca una tarjeta para abrir el visor y su ficha.</p>
+<div class="row" id="filters" style="margin-top:16px;gap:8px"></div><div class="grid" id="grid"></div></section></div>
+<div id="v-entrenar" hidden><section><h2>Modo entrenar</h2><div id="trainer"></div></section></div>
+<footer>DextroQRS · Material de estudio. No sirve para diagnosticar pacientes.</footer>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><div class="mod"><header><h3 id="dt"></h3><button class="btn" id="dx" aria-label="Cerrar visor">Cerrar ✕</button></header><div class="mbody" id="mb"><div id="dv"></div><aside id="da"></aside></div></div></dialog>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+const canonical=f=>f.split('/').pop().normalize('NFC').replace(/Morbitz/gi,'Mobitz').replace(/^1_/,'').replace(/\.[^.]+$/,'').replace(/_/g,' ');
+/* [match, nombre provisional, categoría, ficha, tip] */
+const DB=[
+[/auriculoventricular.*1/,'Bloqueo Auriculoventricular de 1er grado','bloqueos',['PR > 0.20 s constante','Toda P conduce','Medir en DII / V1'],'PR largo y siempre igual, sin P bloqueadas.'],
+[/tipo[ -]?ii\b/,'Bloqueo Auriculoventricular de 2do grado Mobitz-tipo II','bloqueos',['PR fijo con P bloqueadas súbitas (2:1 / 3:1)','QRS a menudo ancho','Infrahisiano → marcapasos; DII / V1'],'PR constante antes de la P que no conduce.'],
+[/tipo[ -]?i\b/,'Bloqueo Auriculoventricular de 2do grado Mobitz-tipo I','bloqueos',['PR se prolonga progresivamente hasta una P bloqueada','QRS agrupados (Wenckebach)','Ver en DII'],'PR que crece hasta que cae un QRS.'],
+[/auriculoventricular.*3/,'Bloqueo Auriculoventricular de 3er grado','bloqueos',['Disociación AV completa','P y QRS independientes','Escape lento y regular; tira larga DII'],'PP y RR regulares pero sin relación entre sí.'],
+[/rama derecha/,'Bloqueo de rama derecha','bloqueos',['QRS ≥ 0.12 s',"rSR' en V1-V2 (orejas de conejo)",'S empastada en DI / V6'],'Mira V1: doble R.'],
+[/rama izquierda/,'Bloqueo de rama izquierda','bloqueos',['QRS ≥ 0.12 s; R ancha mellada en DI, aVL, V5-V6','QS en V1; sin q septal','ST-T discordante'],'R mellada lateral y QS en V1.'],
+[/bradicardia/,'Bradicardia sinusal','bradiarritmias',['FC < 60','P sinusal antes de cada QRS','RR regular; DII'],'Todo normal salvo la frecuencia baja.'],
+[/taquicardia sinusal/,'Taquicardia Sinusal','taquiarritmias',['FC > 100 (100–150)','P normal','Inicio y fin graduales; DII'],'Hay P sinusal antes de cada QRS.'],
+[/fibrilacion auricular/,'Fibrilación auricular','taquiarritmias',['RR irregularmente irregular','Sin ondas P; ondas f','Ver V1 / DII'],'Irregular sin patrón y sin P.'],
+[/flutter/,'Flutter auricular','taquiarritmias',['Ondas F en dientes de sierra (~300/min)','Conducción 2:1 → FC ~150','II, III, aVF, V1'],'Sierra regular en cara inferior.'],
+[/fibrilacion ventricular/,'Fibrilación Ventricular','taquiarritmias',['Actividad caótica sin QRS identificable','Amplitud y frecuencia variables','Paro cardiorrespiratorio sin pulso'],'No se reconoce ningún complejo.'],
+[/torsades/,'Torsades de pointes o Taquicardia ventricular polimorfica','taquiarritmias',['QRS ancho polimórfico que gira alrededor de la línea base','QT largo previo','Hipokalemia, hipomagnesemia, fármacos'],'La amplitud crece y decrece girando el eje.'],
+[/monomorf/,'Taquicardia ventricular monomórfica','taquiarritmias',['QRS ancho, regular y uniforme, > 120/min','Disociación AV; capturas y fusiones','Concordancia precordial'],'Complejos anchos idénticos entre sí.'],
+[/paroxistica|supraventricular/,'Taquicardia paroxistica supraventricular','taquiarritmias',['150–250/min, regular, QRS estrecho',"P ocultas o retrógradas (pseudo-r' en V1)",'Inicio y fin súbitos'],'Rápida, estrecha, regular y sin P clara.'],
+[/hiperkal|hiperpotas/,'Hiperkalemia','electrolitos',['T picudas simétricas de base estrecha (V2-V4)','P aplanada o ausente; PR largo','QRS ancho → onda sinusoidal'],'T en tienda de campaña, difusa y de base estrecha.'],
+[/hipokal|hipopotas/,'Hipokalemia','electrolitos',['T aplanada; onda U prominente (V2-V3)','ST deprimido','QU prolongado; fusión T-U'],'Busca la U después de una T plana.'],
+[/pericarditis/,'Pericarditis','otros',['ST elevado cóncavo difuso (salvo aVR / V1)','PR deprimido (elevado en aVR)','Sin recíprocos ni Q patológicas'],'Elevación difusa y PR bajo.'],
+[/takotsubo/,'Sindrome de Takotsubo','otros',['ST↑ precordial y T negativas gigantes difusas','QT largo; contexto de estrés emocional','Simula un IAM sin oclusión coronaria'],'T negativas gigantes con QT largo.'],
+[/wolff/,'Sindrome Wolff-Parkinson-White','otros',['PR < 0.12 s','Onda delta (empastamiento inicial del QRS)','QRS ancho'],'PR corto más onda delta.'],
+[/dextrocardia/,'Dextrocardia','otros',['P-QRS-T negativos en DI; aVR positivo','Progresión de R inversa de V1 a V6','Descartar inversión de electrodos'],'Revisa las precordiales: la R se va perdiendo.'],
+[/inferior/,'Infarto agudo de miocardio inferior','IAM',['ST↑ en DII, DIII, aVF','Coronaria derecha (~80%) o circunfleja','Recíproco ST↓ DI/aVL; vigilar BAV y V4R'],'Cara inferior: DII, DIII, aVF.'],
+[/anteroseptal/,'Infarto agudo de miocardio anteroseptal','IAM',['ST↑ V1-V4','Descendente anterior (septales / diagonales)','Recíproco inferior si es proximal'],'Limitado a V1-V4.'],
+[/anterior extenso/,'Infarto agudo de miocardio anterior extenso','IAM',['ST↑ V1-V6 + DI, aVL','DA proximal; recíproco II, III, aVF','Alto riesgo de shock y bloqueos'],'Casi todas las precordiales y las laterales altas.'],
+[/lateral alto/,'Infarto agudo de miocardio lateral alto','IAM',['ST↑ DI, aVL','Primera diagonal de DA o marginal obtusa de Cx','Recíproco II, III, aVF'],'Solo DI y aVL.'],
+[/lateral/,'Infarto agudo de miocardio lateral','IAM',['ST↑ DI, aVL, V5-V6','Circunfleja (marginal obtusa) o diagonal de DA','Recíproco inferior'],'Suma V5-V6 a DI y aVL.']];
+const info=n=>DB.find(d=>d[0].test(norm(n)))||[null,n,'otros',[],'Revisa ritmo, frecuencia, P, PR, QRS, ST y T.'];
+const BUNDLED=[{"file": "1_Taquicardia_paroxistica_supraventricular.png", "thumb": "assets/ekg/e00t.webp", "full": "assets/ekg/e00.webp"}, {"file": "EKG-introducción.png", "thumb": "assets/ekg/e01t.webp", "full": "assets/ekg/e01.webp"}, {"file": "1_Torsades_de_pointes_o_Taquicardia_ventricular_polimorfica.png", "thumb": "assets/ekg/e02t.webp", "full": "assets/ekg/e02.webp"}, {"file": "1_Taquicardia_ventricular_monomórfica.png", "thumb": "assets/ekg/e03t.webp", "full": "assets/ekg/e03.webp"}, {"file": "1_Taquicardia_Sinusal.png", "thumb": "assets/ekg/e04t.webp", "full": "assets/ekg/e04.webp"}, {"file": "1_Sindrome_Wolff-Parkinson-White.png", "thumb": "assets/ekg/e05t.webp", "full": "assets/ekg/e05.webp"}, {"file": "1_Sindrome_de_Takotsubo.jpg", "thumb": "assets/ekg/e06t.webp", "full": "assets/ekg/e06.jpg"}, {"file": "1_Pericarditis.png", "thumb": "assets/ekg/e07t.webp", "full": "assets/ekg/e07.webp"}, {"file": "1_Infarto_agudo_de_miocardio_lateral_alto.png", "thumb": "assets/ekg/e08t.webp", "full": "assets/ekg/e08.webp"}, {"file": "1_Infarto_agudo_de_miocardio_lateral.png", "thumb": "assets/ekg/e09t.webp", "full": "assets/ekg/e09.webp"}, {"file": "1_Infarto_agudo_de_miocardio_inferior.png", "thumb": "assets/ekg/e10t.webp", "full": "assets/ekg/e10.webp"}, {"file": "1_Infarto_agudo_de_miocardio_anteroseptal.png", "thumb": "assets/ekg/e11t.webp", "full": "assets/ekg/e11.webp"}, {"file": "1_Infarto_agudo_de_miocardio_anterior_extenso.png", "thumb": "assets/ekg/e12t.webp", "full": "assets/ekg/e12.webp"}, {"file": "1_Hipokalemia.png", "thumb": "assets/ekg/e13t.webp", "full": "assets/ekg/e13.webp"}, {"file": "1_Hiperkalemia.png", "thumb": "assets/ekg/e14t.webp", "full": "assets/ekg/e14.webp"}, {"file": "1_Bradicardia_sinusal.png", "thumb": "assets/ekg/e15t.webp", "full": "assets/ekg/e15.webp"}, {"file": "1_Bloqueo_de_rama_izquierda.jpg", "thumb": "assets/ekg/e16t.webp", "full": "assets/ekg/e16.jpg"}, {"file": "1_Bloqueo_de_rama_derecha.png", "thumb": "assets/ekg/e17t.webp", "full": "assets/ekg/e17.webp"}, {"file": "1_Bloqueo_Auriculoventricular_de_3er_grado.png", "thumb": "assets/ekg/e18t.webp", "full": "assets/ekg/e18.webp"}, {"file": "1_Bloqueo_Auriculoventricular_de_2do_grado_Mobitz-tipo_II.png", "thumb": "assets/ekg/e19t.webp", "full": "assets/ekg/e19.webp"}, {"file": "1_Bloqueo_Auriculoventricular_de_2do_grado_Mobitz-tipo_I.png", "thumb": "assets/ekg/e20t.webp", "full": "assets/ekg/e20.webp"}, {"file": "1_Bloqueo_Auriculoventricular_de_1er_grado.png", "thumb": "assets/ekg/e21t.webp", "full": "assets/ekg/e21.webp"}, {"file": "1_Flutter_auricular.png", "thumb": "assets/ekg/e22t.webp", "full": "assets/ekg/e22.webp"}, {"file": "1_Fibrilación_Ventricular.png", "thumb": "assets/ekg/e23t.webp", "full": "assets/ekg/e23.webp"}, {"file": "1_Fibrilación_auricular.png", "thumb": "assets/ekg/e24t.webp", "full": "assets/ekg/e24.webp"}, {"file": "1_Dextrocardia.png", "thumb": "assets/ekg/e25t.webp", "full": "assets/ekg/e25.webp"}];
+let items=[],introImg=null,filter='todos';
+const defaults=()=>DB.map(d=>({name:d[1],file:null,thumb:null,full:null}));
+function setData(list){
+ const isIntro=x=>norm(canonical(x.file)).startsWith('ekg-introduccion');
+ introImg=list.find(isIntro)||null;
+ const rest=list.filter(x=>!isIntro(x)).map(x=>({...x,name:canonical(x.file)})).sort((a,b)=>a.name.localeCompare(b.name,'es'));
+ const have=new Set(rest.map(x=>info(x.name)[1]));
+ items=[...rest,...defaults().filter(d=>!have.has(d.name))];
+ renderIntro();renderGrid();renderTrainer();
+}
+/* visor */
+function viewer(host,src,alt){
+ host.innerHTML=`<div class="viewer"><div class="stage" tabindex="0" aria-label="Visor con zoom. Teclas más, menos, cero y flechas"><img alt="${esc(alt)}" draggable="false"></div><div class="tools"><button class="btn" data-a="out" aria-label="Alejar">−</button><span aria-live="polite">1.0×</span><button class="btn" data-a="in" aria-label="Acercar">+</button><button class="btn" data-a="reset">Reset</button><button class="btn" data-a="fs" aria-label="Pantalla completa">⛶</button></div></div>`;
+ const root=host.firstChild,st=root.querySelector('.stage'),img=st.querySelector('img'),tools=root.querySelector('.tools'),lab=tools.querySelector('span');
+ let z=1,x=0,y=0,fit=1,t;const pts=new Map();
+ const draw=()=>{img.style.transform=`translate(${x}px,${y}px) scale(${fit*z})`;lab.textContent=z.toFixed(1)+'×'};
+ const reset=()=>{if(!img.naturalWidth||!st.clientWidth)return;fit=Math.min(st.clientWidth/img.naturalWidth,st.clientHeight/img.naturalHeight);z=1;x=(st.clientWidth-img.naturalWidth*fit)/2;y=(st.clientHeight-img.naturalHeight*fit)/2;draw()};
+ const zoom=(f,cx=st.clientWidth/2,cy=st.clientHeight/2)=>{const nz=Math.min(8,Math.max(.5,z*f)),k=nz/z;x=cx-(cx-x)*k;y=cy-(cy-y)*k;z=nz;draw()};
+ const wake=()=>{tools.classList.remove('idle');clearTimeout(t);t=setTimeout(()=>tools.classList.add('idle'),2800)};
+ const at=e=>{const r=st.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ img.onload=reset;img.src=src;new ResizeObserver(reset).observe(st);
+ st.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0016),...at(e));wake()},{passive:false});
+ st.ondblclick=e=>zoom(z>=7.9?1/z:2,...at(e));
+ st.onpointerdown=e=>{st.setPointerCapture(e.pointerId);pts.set(e.pointerId,at(e))};
+ st.onpointermove=e=>{wake();if(!pts.has(e.pointerId))return;const old=[...pts.values()],p=at(e),q=pts.get(e.pointerId);pts.set(e.pointerId,p);const now=[...pts.values()];
+  if(pts.size===1){x+=p[0]-q[0];y+=p[1]-q[1];draw()}else if(pts.size===2){const d=a=>Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])||1,c=a=>[(a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2],a=c(old),b=c(now);x+=b[0]-a[0];y+=b[1]-a[1];zoom(d(now)/d(old),...b)}};
+ st.onpointerup=st.onpointercancel=e=>pts.delete(e.pointerId);
+ root.onkeydown=e=>{const k={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]}[e.key];if(k){x+=k[0];y+=k[1];draw()}else if(e.key==='+'||e.key==='=')zoom(1.25);else if(e.key==='-')zoom(.8);else if(e.key==='0')reset();else return;e.preventDefault();wake()};
+ tools.onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(a==='in')zoom(1.4);if(a==='out')zoom(1/1.4);if(a==='reset')reset();if(a==='fs'){const el=host.closest('dialog')||root;document.fullscreenElement?document.exitFullscreen():el.requestFullscreen?.().catch(()=>{})}wake()};
+ wake();
+}
+function openModal(title,src,card){
+ $('#dt').textContent=title;const solo=!card;$('#mb').classList.toggle('solo',solo);$('#da').hidden=solo;
+ if(card){const d=info(card.name);$('#da').innerHTML=`<span class="tag">${esc(d[2])}</span><ul>${d[3].map(b=>`<li>${esc(b)}</li>`).join('')}</ul><p class="mut">Pista: ${esc(d[4])}</p>`}
+ $('#dlg').showModal();
+ if(src){viewer($('#dv'),src,title);$('#dv .stage').focus()}else $('#dv').innerHTML='<div class="empty"><p class="mut">Imagen no disponible.</p></div>';
+}
+$('#dx').onclick=()=>$('#dlg').close();$('#dlg').onclose=()=>{$('#dv').innerHTML=''};
+function renderIntro(){
+ const h=$('#intro');
+ if(introImg){h.innerHTML=`<img src="${esc(introImg.thumb)}" alt="EKG de introducción" tabindex="0">`;const i=h.firstChild;i.onclick=()=>openModal('EKG-introducción',introImg.full);i.onkeydown=e=>{if(e.key==='Enter')i.onclick()}}
+ else h.innerHTML='<div class="empty"><p class="mut">Imagen no disponible.</p></div>';
+}
+function renderGrid(){
+ const cats=['todos','bloqueos','bradiarritmias','taquiarritmias','IAM','electrolitos','otros'];
+ $('#filters').innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===filter}" data-c="${c}">${c}</button>`).join('');
+ const g=$('#grid');g.innerHTML='';
+ items.filter(it=>filter==='todos'||info(it.name)[2]===filter).forEach(it=>{const b=document.createElement('button');b.className='glass card';b.innerHTML=`<span class="th">${it.thumb?`<img loading="lazy" src="${esc(it.thumb)}" alt="">`:'imagen pendiente'}</span><span class="tag">${esc(info(it.name)[2])}</span><span>${esc(it.name)}</span>`;b.onclick=()=>openModal(it.name,it.full,it);g.append(b)});
+}
+$('#filters').onclick=e=>{const c=e.target.dataset.c;if(c){filter=c;renderGrid()}};
+/* entrenamiento */
+const KEY='dextroqrs-round';let round=null,mem=null;
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return mem}};
+const save=()=>{mem=round;try{localStorage.setItem(KEY,JSON.stringify(round))}catch{}};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function accepted(name){const n=norm(name);const a=[n];if(n==='torsades de pointes o taquicardia ventricular polimorfica')a.push('torsades de pointes','taquicardia ventricular polimorfica');return a}
+const isRight=(ans,name)=>accepted(name).includes(norm(ans));
+function start(files){round={order:shuffle([...files]),i:0,ans:[],shown:false,pool:items.filter(x=>x.full).length};save();renderTrainer()}
+function renderTrainer(){
+ const h=$('#trainer'),av=items.filter(x=>x.full),by=new Map(av.map(x=>[x.file,x]));
+ if(!av.length){h.innerHTML='<div class="glass empty"><p class="mut">No hay imágenes disponibles.</p></div>';return}
+ round=round||load();
+ if(!round||round.pool!==av.length||!round.order.every(f=>by.has(f))){h.innerHTML=`<div class="glass empty"><p>Verás ${av.length} trazados en orden aleatorio, sin repetir. Escribe el diagnóstico tal como figura en el repositorio. No importan mayúsculas, tildes ni espacios dobles.</p><button class="btn p" id="go">Comenzar ronda</button></div>`;$('#go').onclick=()=>start(av.map(x=>x.file));return}
+ const N=round.order.length;
+ if(round.i>=N)return results(h,by,av);
+ const it=by.get(round.order[round.i]),a=round.ans[round.i],done=round.shown,k=round.i+(done?1:0);
+ h.innerHTML=`<div class="train"><div class="row" style="justify-content:space-between"><span class="pill">${k}/${N}</span><button class="btn" id="rs">Reiniciar ronda</button></div><div class="bar" role="progressbar" aria-valuenow="${k}" aria-valuemax="${N}" aria-label="Progreso"><i style="width:${k/N*100}%"></i></div><div class="vbox" id="tv"></div><form class="train" style="margin:0" id="fm"><label for="ans">Tu diagnóstico</label><input type="text" id="ans" autocomplete="off" spellcheck="false" ${done?'readonly':''}>${done?`<div class="fb ${a.ok?'ok':''}" role="status"><b>${a.ok?'Correcto':'Incorrecto'}</b>${a.ok?'':'<br>Respuesta: '+esc(it.name)}</div>`:''}<div><button class="btn p" id="nx">${done?'Continuar':'Siguiente'}</button></div></form></div>`;
+ $('#ans').value=done?a.text:'';viewer($('#tv'),it.full,'Trazado por identificar');
+ $('#rs').onclick=()=>start(av.map(x=>x.file));
+ $('#fm').onsubmit=e=>{e.preventDefault();if(round.shown){round.i++;round.shown=false}else{const v=$('#ans').value;if(!v.trim()){$('#ans').focus();return}round.ans[round.i]={text:v,ok:isRight(v,it.name)};round.shown=true}save();renderTrainer();$(round.shown?'#nx':'#ans')?.focus({preventScroll:true})};
+}
+const PAIRS=[['Mobitz I vs Mobitz II vs BAV 3er grado',/auriculoventricular.*(2|3)/,'Sigue el PR: crece (Mobitz I), es fijo y cae un QRS (Mobitz II) o no guarda relación (3er grado).'],['Fibrilación auricular vs flutter',/fibrilacion auricular|flutter/,'FA: RR sin patrón y ondas f. Flutter: sierra organizada cerca de 300/min.'],['TV monomórfica vs Torsades vs FV',/\bventricular|torsades/,'Uniforme (TVM), girando sobre la línea base (Torsades) o caos sin QRS (FV).'],['Bloqueo de rama izquierda vs TV',/rama izquierda|monomorf/,'BRI: P antes de cada QRS. TV: disociación AV, capturas o fusiones.'],['Pericarditis vs IAM vs Takotsubo',/pericarditis|takotsubo|^infarto/,'Difuso y cóncavo con PR bajo (pericarditis); territorial con recíprocos (IAM); T negativas gigantes y QT largo (Takotsubo).'],['T picuda de hiperkalemia vs IAM hiperagudo',/hiperkal|^infarto/,'Hiperkalemia: T estrecha y simétrica. IAM hiperagudo: T de base ancha y territorial.'],['WPW vs bloqueo de rama',/wolff|rama/,'WPW tiene PR corto y onda delta; en el bloqueo de rama el PR no se acorta.'],['Dextrocardia vs inversión de electrodos',/dextrocardia/,'Ambas invierten DI. Solo la dextrocardia pierde R de V1 a V6.']];
+function results(h,by,av){
+ const fails=round.order.filter((f,i)=>!round.ans[i]?.ok),N=round.order.length;
+ const co=PAIRS.filter(p=>fails.some(f=>p[1].test(norm(by.get(f).name))));
+ h.innerHTML=`<div class="glass panel" style="margin-top:16px"><h2>${N-fails.length}/${N} correctos (${Math.round((N-fails.length)/N*100)}%)</h2><div class="row">${fails.length?'<button class="btn p" id="rf">Reintentar solo fallos</button>':''}<button class="btn" id="all">Nueva ronda completa</button></div></div>${fails.length?'<h3 style="margin-top:22px">Fallos</h3>':''}${fails.map(f=>{const it=by.get(f);return`<div class="glass fail"><button class="th" data-f="${esc(f)}" aria-label="Abrir ${esc(it.name)}"><img src="${esc(it.thumb)}" alt=""></button><div><b>${esc(it.name)}</b><p class="mut">Escribiste: ${esc(round.ans[round.order.indexOf(f)]?.text||'')}</p><p>${esc(info(it.name)[4])}</p></div></div>`}).join('')}<h3 style="margin-top:22px">${co.length?'Pares que conviene diferenciar':'Pares confundibles para repasar'}</h3><div class="cols">${(co.length?co:PAIRS).map(p=>`<div class="box"><h3>${p[0]}</h3><span class="mut">${p[2]}</span></div>`).join('')}</div>`;
+ if(fails.length)$('#rf').onclick=()=>start(fails);$('#all').onclick=()=>start(av.map(x=>x.file));
+ h.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const it=by.get(b.dataset.f);openModal(it.name,it.full,it)});
+}
+/* features */
+$('#feats').innerHTML=[['M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18','Milimetría','Zoom de 0.5× a 8× sin tapar el trazado.'],['M12 20h9M16 3l5 5L8 21H3v-5z','Escribe el diagnóstico','Respuesta exacta, sin opciones múltiples.'],['M4 19V5M4 19h16M8 15l4-5 3 3 5-7','Retroalimentación','Puntaje, fallos y pares confundibles.'],['M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z','Repositorio','Fichas breves por categoría.']].map(f=>`<div class="glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${f[0]}"/></svg><h3>${f[1]}</h3><span class="mut">${f[2]}</span></div>`).join('');
+/* guía */
+let ms=false,sq=5,tab=0;const T=s=>ms?Math.round(s*1000)+' ms':s.toFixed(2)+' s';
+const R=(a,b)=>ms?`${a*1000}–${b*1000} ms`:`${a.toFixed(2)}–${b.toFixed(2)} s`;
+const acc=a=>a.map((d,i)=>`<details ${i?'':'open'}><summary>${d[0]}</summary><p class="mut">${d[1]}</p></details>`).join('');
+const WAVES={P:['M60 140Q90 92 120 140','Despolarización auricular. Positiva en DI y DII, negativa en aVR.',84,106],Q:['M175 140L189 160','Primera deflexión negativa del QRS. Activación septal, de izquierda a derecha.',164,180],R:['M189 160L213 28','Primera deflexión positiva. Despolarización de la masa ventricular.',208,20],S:['M213 28L237 177L249 140','Deflexión negativa posterior a la R. Porciones basales y posteriores.',242,196],T:['M330 140C365 135 385 82 410 84C428 86 432 140 450 140','Repolarización ventricular. Asimétrica y positiva; invertida es normal en aVR y V1.',402,70],U:['M485 140Q505 119 525 140','⭐ Deflexión pequeña tras la T, atribuida a repolarización tardía de Purkinje y músculos papilares. Suele quedar oculta; se ve en la HIPOKALEMIA.',500,112]};
+const TABS=[
+['Calibración',()=>`<div class="row" style="justify-content:space-between"><h3>Papel a 25 mm/s</h3><button class="chip" id="unit" aria-pressed="${ms}">Unidad: ${ms?'ms':'s'}</button></div><div class="cols"><div class="box" title="1 mm"><b class="v">${T(.04)}</b>Cuadradito: 1 mm</div><div class="box" title="5 cuadraditos"><b class="v">${T(.2)}</b>Cuadrado grande: 5 mm</div><div class="box"><b class="v">${T(1)}</b>25 cuadraditos = 5 grandes</div><div class="box"><b class="v">1 min</b>1500 cuadraditos = 300 grandes</div><div class="box"><b class="v">1 mV</b>Vertical: 10 mm = 2 cuadrados grandes</div></div><h3 style="margin-top:18px">Regla</h3><div class="ruler" id="ru"><i></i></div><input type="range" id="sl" min="1" max="25" value="${sq}" aria-label="Cuadraditos medidos"><p id="rt" style="font-family:var(--m)"></p>`],
+['Definiciones',()=>acc([['Onda','Deflexión que refleja despolarización o repolarización.'],['Segmento','Porción isoeléctrica entre dos ondas, sin incluirlas.'],['Intervalo','Una o más ondas más un segmento: el tiempo total.']])],
+['Ondas',()=>`<svg id="pq" viewBox="0 0 560 210" role="img" aria-label="Complejo P QRS T U etiquetado"><path d="M10 140H60M120 140H175M249 140H330M450 140H485M525 140H550" fill="none" stroke="#6d4a57" stroke-width="2"/>${Object.entries(WAVES).map(([k,w])=>`<g tabindex="0" data-w="${k}" aria-label="Onda ${k}"><path class="w" d="${w[0]}"/><path class="hit" d="${w[0]}"/><text x="${w[2]}" y="${w[3]}">${k}${k==='U'?' ⭐':''}</text></g>`).join('')}</svg><div class="box" style="margin-top:12px" id="wi" aria-live="polite"></div>`],
+['Segmentos',()=>acc([['PR','Del fin de P al inicio del QRS. Isoeléctrico: retraso fisiológico del nodo AV que permite el llenado ventricular.'],['ST ⭐','Del punto J (fin del QRS) al inicio de T. Isoeléctrico: meseta o fase 2 del potencial de acción, con entrada de Ca²⁺ por canales tipo L equilibrada con salida de K⁺. Elevado: lesión subepicárdica o transmural. Deprimido: isquemia subendocárdica o cambio recíproco.']])],
+['Intervalos',()=>acc([['PR','Inicio de P a inicio del QRS: conducción aurícula → nodo AV → His-Purkinje.'],['QRS','Duración de la despolarización ventricular.'],['ST','Fin del QRS a fin de T: repolarización ventricular completa.'],['QT','Inicio del QRS a fin de T: sístole eléctrica ventricular.'],['RR','Distancia entre R consecutivas: frecuencia y regularidad.']])],
+['Valores normales',()=>`<div class="row"><button class="chip" id="unit" aria-pressed="${ms}">Unidad: ${ms?'ms':'s'}</button></div><div class="scroll"><table><tr><th>Medida</th><th>Tiempo</th><th>Cuadraditos</th></tr><tr><td>P</td><td>&lt; ${T(.12)}</td><td>≤ 3</td></tr><tr><td>PR</td><td>${R(.12,.2)}</td><td>3–5</td></tr><tr><td>QRS</td><td>&lt; ${T(.12)} (normal ≤ ${T(.1)})</td><td>&lt; 3</td></tr><tr><td>ST</td><td>isoeléctrico</td><td>—</td></tr><tr><td>QT (varía con la FC)</td><td>${R(.32,.4)}</td><td>8–10</td></tr><tr><td>RR</td><td>${R(.6,1)}</td><td>15–25</td></tr></table></div>`],
+['⭐ Cortes y FC',()=>`<div class="cols"><div class="box"><b class="v">PR &gt; 0.20 s</b>Más de 5 cuadraditos: bloqueo AV de 1er grado.</div><div class="box"><b class="v">PR &lt; 0.12 s + delta</b>Preexcitación (WPW).</div><div class="box"><b class="v">QRS ≥ 0.12 s</b>3 o más cuadraditos: bloqueo de rama u origen ventricular.</div><div class="box"><b class="v">1500 ÷ RR</b>Ritmo regular: RR en cuadraditos.</div><div class="box"><b class="v">R × 10</b>Ritmo irregular: cuenta las R en 30 cuadrados grandes.</div></div>`]];
+function guide(){
+ $('#tabs').innerHTML=TABS.map((t,i)=>`<button role="tab" aria-selected="${i===tab}" data-t="${i}">${t[0]}</button>`).join('');
+ const p=$('#panel');p.innerHTML=TABS[tab][1]();
+ const u=p.querySelector('#unit');if(u)u.onclick=()=>{ms=!ms;guide()};
+ const sl=p.querySelector('#sl');if(sl){const up=()=>{sq=+sl.value;const ru=$('#ru'),c=ru.clientWidth/25||12;ru.style.setProperty('--c',c+'px');ru.firstChild.style.width=sq*c+'px';$('#rt').textContent=`${sq} cuadraditos = ${sq} mm = ${T(sq*.04)} · si fuera el RR: ${Math.round(1500/sq)} lpm`};sl.oninput=up;up()}
+ const gs=p.querySelectorAll('[data-w]');const pick=k=>{gs.forEach(g=>g.classList.toggle('on',g.dataset.w===k));$('#wi').innerHTML=`<h3>Onda ${k}</h3>${WAVES[k][1]}`};gs.forEach(g=>g.onpointerenter=g.onfocus=g.onclick=()=>pick(g.dataset.w));if(gs.length)pick('P');
+}
+$('#tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tab=+b.dataset.t;guide()}};
+/* monitor */
+(()=>{const c=$('#ecg'),g=c.getContext('2d'),P=60/72,SPAN=3.4;let W=0,H=0,last=0,buf=[],head=0,t0=null;
+const G=(t,m,s,a)=>a*Math.exp(-(((t-m)/s)**2));const v=t=>{t%=P;return G(t,.14,.025,.13)+G(t,.265,.009,-.12)+G(t,.29,.011,1)+G(t,.318,.01,-.25)+G(t,.54,.045,.28)};
+const Y=a=>H*.68-a*H*.5;
+function size(){const d=devicePixelRatio||1;W=c.clientWidth;H=c.clientHeight;if(!W)return;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);buf=Array.from({length:Math.ceil(W)},(_,x)=>v(x/W*SPAN));paint()}
+function paint(){g.clearRect(0,0,W,H);const s=W/(SPAN*25);for(let i=0,x=0;x<W;i++,x+=s){g.fillStyle=i%5?'rgba(255,45,85,.07)':'rgba(255,45,85,.2)';g.fillRect(x,0,1,H)}for(let i=0,y=0;y<H;i++,y+=s){g.fillStyle=i%5?'rgba(255,45,85,.07)':'rgba(255,45,85,.2)';g.fillRect(0,y,W,1)}
+g.strokeStyle='#ff2d55';g.lineWidth=2;g.shadowColor='#ff2d55';g.shadowBlur=9;g.beginPath();let pen=false;for(let x=0;x<buf.length;x++){if(x>head&&x<head+18){pen=false;continue}pen?g.lineTo(x,Y(buf[x])):g.moveTo(x,Y(buf[x]));pen=true}g.stroke();g.shadowBlur=0}
+new ResizeObserver(size).observe(c);
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+function f(ts){requestAnimationFrame(f);if(!W)return;if(t0===null){t0=ts;last=0}const px=(ts-t0)/1000*W/SPAN;if(px-last>W)last=px-W;for(let x=Math.floor(last)+1;x<=px;x++)buf[x%buf.length]=v(x*SPAN/W);last=px;head=Math.floor(px)%buf.length;paint()}requestAnimationFrame(f)})();
+/* rutas */
+function route(){const h=location.hash.slice(1),view=['repositorio','entrenar'].includes(h)?h:'inicio';['inicio','repositorio','entrenar'].forEach(v=>$('#v-'+v).hidden=v!==view);document.querySelectorAll('.links a').forEach(a=>a.getAttribute('href')==='#'+(h==='guia'?'guia':view)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(view==='entrenar')renderTrainer();if(h==='guia'){guide();$('#guia').scrollIntoView()}else scrollTo({top:0,behavior:'instant'})}
+addEventListener('hashchange',route);
+if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.animation='in .6s ease';io.unobserve(e.target)}}));document.querySelectorAll('.stats,.feats,section').forEach(e=>io.observe(e))}
+setData(BUNDLED);guide();route();
+</script>
+
+</body></html>
